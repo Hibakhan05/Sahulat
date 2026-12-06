@@ -80,9 +80,12 @@ export function init(socketServer) {
   return io;
 }
 
+const noopIO = {
+  to() { return noopIO; },
+  in() { return noopIO; },
+  emit() { return true; }
+};
+
 export function getIO() {
-  if (!io) {
-    throw new Error('Socket.IO has not been initialized.');
-  }
-  return io;
+  return io || noopIO;
 }
