@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: 'DM Sans', Inter, sans-serif;
+  background: #0e1512;
+  color: #f2f3ee;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(15, 90, 60, .12), transparent 34rem),
+    #0e1512;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(156, 197, 154, .32);
+  color: #f2f3ee;
+}
+
+@media print {
+  body {
+    background: white;
+    color: #17211b;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    border: 1px solid #d5ded7 !important;
+    background: white !important;
+    color: #17211b !important;
+    box-shadow: none !important;
+  }
+}
