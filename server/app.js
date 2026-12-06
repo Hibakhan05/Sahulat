@@ -2,6 +2,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import { connectDB } from './src/config/db.js';
 import { env } from './src/config/env.js';
 import { errorHandler, notFound } from './src/middleware/error.js';
 import { sanitizeRequest } from './src/middleware/sanitize.js';
@@ -28,6 +29,14 @@ app.use(
 app.use(express.json({ limit: '10kb' }));
 app.use(morgan('dev'));
 app.use(sanitizeRequest);
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({

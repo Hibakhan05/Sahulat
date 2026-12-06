@@ -50,7 +50,7 @@ class AppErrorBoundary extends Component {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 rounded-xl bg-sage px-4 py-2.5 text-sm font-semibold text-bg"
+              className="mt-6 rounded-xl bg-sage px-4 py-2.5 text-sm font-semibold text-onAccent"
             >
               Reload app
             </button>

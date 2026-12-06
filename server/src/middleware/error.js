@@ -38,9 +38,7 @@ export function errorHandler(error, req, res, next) {
 
   if (statusCode >= 500) {
     message = 'Internal server error.';
-    if (process.env.NODE_ENV !== 'production') {
-      console.error(error);
-    }
+    console.error(error);
   }
 
   return res.status(statusCode).json({

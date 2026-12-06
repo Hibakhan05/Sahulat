@@ -4,18 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#0E1512',
-        surface: '#151D19',
-        surface2: '#1B2520',
-        border: '#26332C',
-        forest: '#0F5A3C',
-        sage: '#9CC59A',
-        sageSoft: '#D2E0D6',
-        ivory: '#F2F3EE',
-        muted: '#8FA096',
-        danger: '#E5736B',
-        warning: '#E3B65C',
-        success: '#9CC59A'
+        bg: 'rgb(var(--color-bg) / <alpha-value>)',
+        surface: 'rgb(var(--color-surface) / <alpha-value>)',
+        surface2: 'rgb(var(--color-surface2) / <alpha-value>)',
+        border: 'rgb(var(--color-border) / <alpha-value>)',
+        forest: 'rgb(var(--color-forest) / <alpha-value>)',
+        sage: 'rgb(var(--color-sage) / <alpha-value>)',
+        sageSoft: 'rgb(var(--color-sage-soft) / <alpha-value>)',
+        ivory: 'rgb(var(--color-ivory) / <alpha-value>)',
+        muted: 'rgb(var(--color-muted) / <alpha-value>)',
+        danger: 'rgb(var(--color-danger) / <alpha-value>)',
+        warning: 'rgb(var(--color-warning) / <alpha-value>)',
+        success: 'rgb(var(--color-success) / <alpha-value>)',
+        onAccent: 'rgb(var(--color-on-accent) / <alpha-value>)'
       },
       fontFamily: {
         sans: ['DM Sans', 'Inter', 'sans-serif']

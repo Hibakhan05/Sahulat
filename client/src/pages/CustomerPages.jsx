@@ -110,9 +110,9 @@ export function ServicesPage() {
     <>
       <PageHeader eyebrow="Marketplace" title="Services" description="Find trusted help for the things that matter at home and in your neighbourhood." />
       <div className="mb-6 flex flex-wrap gap-2">
-        <button onClick={() => setCategory('')} className={`rounded-full border px-3.5 py-2 text-xs font-semibold ${!category ? 'border-sage bg-sage text-bg' : 'border-border text-muted hover:text-ivory'}`}>All services</button>
+        <button onClick={() => setCategory('')} className={`rounded-full border px-3.5 py-2 text-xs font-semibold ${!category ? 'border-sage bg-sage text-onAccent' : 'border-border text-muted hover:text-ivory'}`}>All services</button>
         {categories.map((item) => (
-          <button key={item} onClick={() => setCategory(item)} className={`rounded-full border px-3.5 py-2 text-xs font-semibold ${category === item ? 'border-sage bg-sage text-bg' : 'border-border text-muted hover:text-ivory'}`}>{item}</button>
+          <button key={item} onClick={() => setCategory(item)} className={`rounded-full border px-3.5 py-2 text-xs font-semibold ${category === item ? 'border-sage bg-sage text-onAccent' : 'border-border text-muted hover:text-ivory'}`}>{item}</button>
         ))}
         {category && !categories.includes(category) && <Badge>{category}</Badge>}
       </div>

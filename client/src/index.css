@@ -7,10 +7,39 @@
 :root {
   color-scheme: dark;
   font-family: 'DM Sans', Inter, sans-serif;
-  background: #0e1512;
-  color: #f2f3ee;
+  background: rgb(var(--color-bg));
+  color: rgb(var(--color-ivory));
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --color-bg: 14 21 18;
+  --color-surface: 21 29 25;
+  --color-surface2: 27 37 32;
+  --color-border: 48 62 54;
+  --color-forest: 39 27 22;
+  --color-sage: 240 116 75;
+  --color-sage-soft: 203 214 205;
+  --color-ivory: 244 242 234;
+  --color-muted: 168 171 162;
+  --color-danger: 229 115 107;
+  --color-warning: 227 182 92;
+  --color-success: 156 197 154;
+  --color-on-accent: 33 22 16;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: 251 247 239;
+  --color-surface: 255 253 249;
+  --color-surface2: 244 235 223;
+  --color-border: 230 218 206;
+  --color-forest: 43 19 14;
+  --color-sage: 238 111 66;
+  --color-sage-soft: 112 77 66;
+  --color-ivory: 33 22 16;
+  --color-muted: 117 107 98;
+  --color-danger: 184 68 56;
+  --color-warning: 154 100 18;
+  --color-success: 47 121 84;
 }
 
 * {
@@ -21,9 +50,8 @@ body {
   min-width: 0;
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(ellipse at 82% 0%, rgba(15, 90, 60, .12), transparent 34rem),
-    #0e1512;
+  background: rgb(var(--color-bg));
+  color: rgb(var(--color-ivory));
 }
 
 button,
@@ -34,8 +62,41 @@ textarea {
 }
 
 ::selection {
-  background: rgba(156, 197, 154, .32);
-  color: #f2f3ee;
+  background: rgb(var(--color-sage) / .24);
+  color: rgb(var(--color-ivory));
+}
+
+.landing-enter {
+  animation: landing-enter .8s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.landing-delay-1 {
+  animation-delay: .08s;
+}
+
+.landing-delay-2 {
+  animation-delay: .16s;
+}
+
+.landing-delay-3 {
+  animation-delay: .24s;
+}
+
+@keyframes landing-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-enter {
+    animation: none;
+  }
 }
 
 @media print {

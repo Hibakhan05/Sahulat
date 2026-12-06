@@ -11,7 +11,7 @@ export function Button({
   ...props
 }) {
   const variants = {
-    primary: 'bg-sage text-bg hover:bg-[#afd2ad] disabled:bg-sage/40',
+    primary: 'bg-sage text-onAccent hover:bg-sage/90 disabled:bg-sage/40',
     secondary: 'border border-border bg-transparent text-ivory hover:bg-surface2',
     ghost: 'text-muted hover:bg-surface2 hover:text-ivory',
     danger: 'bg-danger/15 text-danger hover:bg-danger/25'

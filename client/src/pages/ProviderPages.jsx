@@ -235,8 +235,8 @@ export function JobsPage() {
       <PageHeader eyebrow="Provider workspace" title="Job board" description="Open requests for your category and area, plus the work already assigned to you." action={<Badge tone={verified ? 'success' : 'warning'}>{verified ? 'Verified provider' : 'Verification pending'}</Badge>} />
       {!verified && <div className="mb-5 border-l-2 border-warning/60 py-2 pl-3 text-sm text-warning">You can browse your profile, but only verified providers can accept jobs. <Link to="/provider/apply" className="underline">View application</Link></div>}
       <div className="mb-5 flex gap-2">
-        <button onClick={() => setFilter('open')} className={`rounded-full border px-4 py-2 text-xs font-semibold ${filter === 'open' ? 'border-sage bg-sage text-bg' : 'border-border text-muted'}`}>Open requests</button>
-        <button onClick={() => setFilter('mine')} className={`rounded-full border px-4 py-2 text-xs font-semibold ${filter === 'mine' ? 'border-sage bg-sage text-bg' : 'border-border text-muted'}`}>My jobs</button>
+        <button onClick={() => setFilter('open')} className={`rounded-full border px-4 py-2 text-xs font-semibold ${filter === 'open' ? 'border-sage bg-sage text-onAccent' : 'border-border text-muted'}`}>Open requests</button>
+        <button onClick={() => setFilter('mine')} className={`rounded-full border px-4 py-2 text-xs font-semibold ${filter === 'mine' ? 'border-sage bg-sage text-onAccent' : 'border-border text-muted'}`}>My jobs</button>
       </div>
       {loading ? <Spinner label="Loading the job board…" /> : error ? <ErrorState message={error} onRetry={load} /> : jobs.length === 0 ? (
         <EmptyState title={filter === 'open' ? 'No matching open jobs' : 'No assigned jobs yet'} description={filter === 'open' ? 'New requests for your category and area will appear here.' : 'Accepted jobs will appear here as you begin working.'} />
