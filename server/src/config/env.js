@@ -5,7 +5,7 @@ dotenv.config();
 const jwtSecret = process.env.JWT_SECRET;
 const configuredClientUrls = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((url) => url.trim())
+  .map((url) => url.trim().replace(/\/$/, ''))
   .filter(Boolean);
 const clientUrls = configuredClientUrls.length
   ? configuredClientUrls
